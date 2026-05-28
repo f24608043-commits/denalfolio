@@ -177,7 +177,7 @@ function EducationPage() {
 
               <h1 className="mt-6 text-5xl md:text-7xl font-bold leading-tight">
                 Learn Through
-                <span className="block text-neutral-500">
+                <span className="block text-red-600">
                   Videos & Articles
                 </span>
               </h1>

@@ -59,15 +59,15 @@ function Home() {
         <div className="relative mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-12 gap-12 items-center pb-24 lg:pb-32">
           <div className="lg:col-span-7">
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/60 px-4 py-1.5 text-[11px] uppercase tracking-[0.3em] text-gold">
-                <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Established Excellence
+              <span className="inline-flex items-center gap-2 rounded-full border border-red-600/30 bg-white/60 px-4 py-1.5 text-[11px] uppercase tracking-[0.3em] text-red-600">
+                <span className="h-1.5 w-1.5 rounded-full bg-red-600" /> Established Excellence
               </span>
             </Reveal>
             <Reveal delay={0.1}>
-              <h1 className="mt-6 font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.05] text-charcoal">
+              <h1 className="mt-6 font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.05] text-black">
                 Advanced Dental
                 <br />
-                &amp; <span className="italic text-gradient-gold">Maxillofacial</span> Care              </h1>
+                &amp; <span className="italic text-red-600">Maxillofacial</span> Care              </h1>
             </Reveal>
             <Reveal delay={0.2}>
               <p className="mt-6 text-base text-muted-foreground">Led by Dr Brig Nazeer</p>
@@ -80,13 +80,13 @@ function Home() {
               <div className="mt-10 flex flex-wrap gap-4">
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center gap-3 rounded-full bg-charcoal px-7 py-4 text-xs uppercase tracking-[0.25em] text-ivory hover:bg-gold transition-colors duration-500"                >
+                  className="group inline-flex items-center gap-3 rounded-full bg-black px-7 py-4 text-xs uppercase tracking-[0.25em] text-white hover:bg-red-600 transition-colors duration-500"                >
                   Book Appointment
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
                   to="/services"
-                  className="inline-flex items-center gap-2 rounded-full border border-charcoal/20 bg-white/50 px-7 py-4 text-xs uppercase tracking-[0.25em] text-charcoal hover:border-gold hover:text-gold transition-colors"                >
+                  className="inline-flex items-center gap-2 rounded-full border border-black/20 bg-white/50 px-7 py-4 text-xs uppercase tracking-[0.25em] text-black hover:border-red-600 hover:text-red-600 transition-colors"                >
                   Explore Services
                 </Link>
               </div>
@@ -110,7 +110,7 @@ function Home() {
                 aria-hidden
                 animate={{ y: [0, 20, 0] }}
                 transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-12 -right-8 h-56 w-56 rounded-full bg-gold/25 blur-3xl"              />
+                className="absolute -bottom-12 -right-8 h-56 w-56 rounded-full bg-red-600/20 blur-3xl"              />
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -124,7 +124,7 @@ function Home() {
                   height={1280}
                 />
                 <div className="absolute bottom-5 left-5 right-5 glass rounded-2xl p-4">
-                  <p className="font-display text-lg text-charcoal">Dr Brig Nazeer</p>                  <p className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+                  <p className="font-display text-lg text-black">Dr Brig Nazeer</p>                  <p className="text-[11px] uppercase tracking-[0.25em] text-gray-600">
                     Maxillofacial Surgeon · Founder
                   </p>
                 </div>
@@ -165,7 +165,7 @@ function Home() {
               className="w-full h-[520px] object-cover rounded-[2rem] shadow-soft"
             />
             <div className="absolute -bottom-8 -right-6 glass rounded-2xl p-6 w-56 hidden md:block">
-              <p className="font-display text-3xl text-gradient-gold">A+</p>              <p className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              <p className="font-display text-3xl text-red-600">A+</p>              <p className="mt-1 text-xs uppercase tracking-[0.2em] text-gray-600">
                 Quality Standard
               </p>
             </div>
@@ -173,8 +173,8 @@ function Home() {
         </Reveal>
         <div className="lg:col-span-6">
           <Reveal>
-            <span className="text-[11px] uppercase tracking-[0.3em] text-gold">About NMDC</span>
-            <h2 className="mt-4 font-display text-4xl md:text-5xl text-charcoal leading-tight">
+            <span className="text-[11px] uppercase tracking-[0.3em] text-red-600">About NMDC</span>
+            <h2 className="mt-4 font-display text-4xl md:text-5xl text-black leading-tight">
               Surgical precision,<br />delivered with quiet warmth.
             </h2>
             <p className="mt-6 text-charcoal/75 leading-relaxed">              Founded by Dr Brig Nazeer, NMDC is built on a single belief — that
@@ -182,14 +182,14 @@ function Home() {
               Our team combines decades of maxillofacial expertise with the
               hospitality of a private studio.
             </p>
-            <ul className="mt-8 space-y-3 text-sm text-charcoal/80">              {[
+            <ul className="mt-8 space-y-3 text-sm text-black/75">              {[
                 "Fellowship-trained maxillofacial surgeon",
                 "Former senior consultant, Armed Forces medical services",
                 "Member, Pakistan Association of Oral & Maxillofacial Surgeons",
                 "Over 5,000 successful procedures performed",
               ].map((t) => (
                 <li key={t} className="flex items-start gap-3">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gold" />                  {t}
+                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-red-600" />                  {t}
                 </li>
               ))}
             </ul>
@@ -201,19 +201,19 @@ function Home() {
       <section className="bg-white/60 border-y border-border/60">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-28">
           <Reveal className="max-w-2xl">
-            <span className="text-[11px] uppercase tracking-[0.3em] text-gold">Why Choose Us</span>
-            <h2 className="mt-4 font-display text-4xl md:text-5xl text-charcoal">              The standard we hold ourselves to.
+            <span className="text-[11px] uppercase tracking-[0.3em] text-red-600">Why Choose Us</span>
+            <h2 className="mt-4 font-display text-4xl md:text-5xl text-black">              The standard we hold ourselves to.
             </h2>
           </Reveal>
           <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {reasons.map((r, i) => (
               <Reveal key={r.title} delay={i * 0.05}>
-                <div className="group h-full rounded-3xl border border-border bg-card p-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-luxury hover:border-gold/40">
-                  <div className="grid h-12 w-12 place-items-center rounded-2xl bg-ivory border border-border group-hover:bg-gold group-hover:text-ivory transition-colors">
+                <div className="group h-full rounded-3xl border border-border bg-card p-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg hover:border-red-600/40">
+                  <div className="grid h-12 w-12 place-items-center rounded-2xl bg-blue-100 border border-border group-hover:bg-red-600 group-hover:text-white transition-colors">
                     <r.icon className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-6 font-display text-xl text-charcoal">{r.title}</h3>
-                  <p className="mt-3 text-sm text-charcoal/70 leading-relaxed">{r.body}</p>                </div>
+                  <h3 className="mt-6 font-display text-xl text-black">{r.title}</h3>
+                  <p className="mt-3 text-sm text-black/70 leading-relaxed">{r.body}</p>                </div>
               </Reveal>
             ))}
           </div>
@@ -224,8 +224,8 @@ function Home() {
       <section className="mx-auto max-w-7xl px-6 lg:px-10 py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Reveal>
-            <span className="text-[11px] uppercase tracking-[0.3em] text-gold">Services</span>
-            <h2 className="mt-4 font-display text-4xl md:text-5xl text-charcoal max-w-2xl">              A complete spectrum of dental &amp; facial care.
+            <span className="text-[11px] uppercase tracking-[0.3em] text-red-600">Services</span>
+            <h2 className="mt-4 font-display text-4xl md:text-5xl text-black max-w-2xl">              A complete spectrum of dental &amp; facial care.
             </h2>
           </Reveal>
           <Link
@@ -239,11 +239,11 @@ function Home() {
             <Reveal key={s.title} delay={i * 0.05}>
               <Link
                 to="/services"
-                className="block h-full rounded-3xl border border-border bg-ivory p-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-luxury hover:border-gold/40"
+                className="block h-full rounded-3xl border border-border bg-blue-50 p-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg hover:border-red-600/40"
               >
-                <p className="font-display text-2xl text-charcoal">{s.title}</p>
-                <p className="mt-3 text-sm text-charcoal/70 leading-relaxed">{s.body}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gold">                  Learn more <ArrowRight className="h-3 w-3" />
+                <p className="font-display text-2xl text-black">{s.title}</p>
+                <p className="mt-3 text-sm text-black/70 leading-relaxed">{s.body}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-red-600">                  Learn more <ArrowRight className="h-3 w-3" />
                 </span>
               </Link>
             </Reveal>
@@ -251,52 +251,60 @@ function Home() {
         </div>
       </section>
 
-      {/* EDUCATION PREVIEW */}
-      <section className="bg-charcoal text-ivory">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 py-28 grid lg:grid-cols-12 gap-12 items-center">
-          <Reveal className="lg:col-span-5">
-            <span className="text-[11px] uppercase tracking-[0.3em] text-gold-soft">Education</span>
-            <h2 className="mt-4 font-display text-4xl md:text-5xl text-ivory leading-tight">
-              Knowledge, generously shared.
-            </h2>
-            <p className="mt-6 text-ivory/70 leading-relaxed">              Curated videos, articles and patient guides — created by our specialists
-              to help you understand your treatment and care for your smile at home.
-            </p>
-            <Link
-              to="/education"
-              className="mt-10 inline-flex items-center gap-3 rounded-full border border-ivory/20 px-7 py-4 text-xs uppercase tracking-[0.25em] hover:border-gold hover:text-gold transition-colors"            >
-              Visit the Library <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Reveal>
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5">
-            {[
-              "Caring for Implants",
-              "Smile Design Basics",
-              "After Wisdom Surgery",
-              "Children's Oral Health",
-            ].map((t, i) => (
-              <Reveal key={t} delay={i * 0.05}>
-                <div className="group relative overflow-hidden rounded-2xl border border-ivory/10 aspect-[4/3] bg-gradient-to-br from-charcoal to-[#2a2520]">
-                  <div className="absolute inset-0 luxury-grain opacity-20" />
+      {/* EDUCATION SECTION */}
+      <section className="mx-auto max-w-7xl px-6 lg:px-10 py-28">
+        <Reveal className="max-w-3xl">
+          <span className="text-[11px] uppercase tracking-[0.3em] text-red-600">Education</span>
+          <h2 className="mt-4 font-display text-4xl md:text-5xl text-black leading-tight">
+            Learn from our specialists.
+          </h2>
+          <p className="mt-6 text-black/70 leading-relaxed">
+            Watch professional educational videos on dental care, treatment procedures, and post-operative guidance.
+          </p>
+        </Reveal>
+
+        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {[
+            { title: "Caring for Implants", duration: "5:32" },
+            { title: "Smile Design Basics", duration: "7:14" },
+            { title: "After Wisdom Surgery", duration: "6:45" },
+            { title: "Children's Oral Health", duration: "4:28" },
+            { title: "Gum Disease Prevention", duration: "5:12" },
+            { title: "Teeth Whitening Guide", duration: "3:50" },
+          ].map((video, i) => (
+            <Reveal key={video.title} delay={i * 0.05}>
+              <div className="group relative overflow-hidden rounded-2xl bg-black hover:shadow-lg transition-all duration-300">
+                <div className="relative aspect-video bg-gradient-to-br from-black/80 to-gray-800 flex items-center justify-center">
                   <div className="absolute inset-0 grid place-items-center">
-                    <div className="grid h-14 w-14 place-items-center rounded-full bg-gold text-ivory transition-transform group-hover:scale-110">                      <svg className="h-5 w-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                    <div className="grid h-16 w-16 place-items-center rounded-full bg-red-600 text-white transition-transform group-hover:scale-110">
+                      <svg className="h-6 w-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
                     </div>
                   </div>
-                  <div className="absolute bottom-0 left-0 right-0 p-5">
-                    <p className="text-[10px] uppercase tracking-[0.25em] text-gold-soft">Video</p>                    <p className="font-display text-lg">{t}</p>
-                  </div>
                 </div>
-              </Reveal>
-            ))}
-          </div>
+                <div className="p-6">
+                  <p className="text-sm text-red-600 font-semibold">{video.duration}</p>
+                  <p className="mt-2 font-display text-lg text-white leading-snug">{video.title}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
+
+        <Reveal className="mt-12 text-center">
+          <Link
+            to="/education"
+            className="inline-flex items-center gap-3 rounded-full bg-black px-8 py-4 text-xs uppercase tracking-[0.25em] text-white hover:bg-red-600 hover:text-white transition-colors"
+          >
+            View All Videos <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Reveal>
       </section>
 
       {/* TESTIMONIALS */}
       <section className="mx-auto max-w-7xl px-6 lg:px-10 py-28">
         <Reveal className="max-w-2xl">
-          <span className="text-[11px] uppercase tracking-[0.3em] text-gold">Patient Stories</span>
-          <h2 className="mt-4 font-display text-4xl md:text-5xl text-charcoal">            Trusted by thousands across Pakistan.
+          <span className="text-[11px] uppercase tracking-[0.3em] text-red-600">Patient Stories</span>
+          <h2 className="mt-4 font-display text-4xl md:text-5xl text-black">            Trusted by thousands across Pakistan.
           </h2>
         </Reveal>
         <div className="mt-14 grid md:grid-cols-3 gap-6">
@@ -324,22 +332,22 @@ function Home() {
       {/* CTA BANNER */}
       <section className="mx-auto max-w-7xl px-6 lg:px-10 pb-24">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#2a221c] via-charcoal to-[#1a1612] px-8 sm:px-16 py-20 text-ivory">
-            <div aria-hidden className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-gold/20 blur-3xl" />
-            <div aria-hidden className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-beige/15 blur-3xl" />
+          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-black via-gray-900 to-black px-8 sm:px-16 py-20 text-white">
+            <div aria-hidden className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-red-600/20 blur-3xl" />
+            <div aria-hidden className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-blue-500/15 blur-3xl" />
             <div className="relative grid md:grid-cols-2 gap-10 items-center">
               <div>
-                <span className="text-[11px] uppercase tracking-[0.3em] text-gold-soft">Begin</span>                <h3 className="mt-4 font-display text-4xl md:text-5xl leading-tight">
+                <span className="text-[11px] uppercase tracking-[0.3em] text-red-400">Begin</span>                <h3 className="mt-4 font-display text-4xl md:text-5xl leading-tight text-white">
                   A consultation with quiet confidence.
                 </h3>
               </div>
               <div className="md:text-right">
-                <p className="text-ivory/70 max-w-md md:ml-auto">                  Reserve a private appointment with Dr Brig Nazeer and discover a calmer
+                <p className="text-white/70 max-w-md md:ml-auto">                  Reserve a private appointment with Dr Brig Nazeer and discover a calmer
                   way to receive exceptional dental care.
                 </p>
                 <Link
                   to="/contact"
-                  className="mt-8 inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-xs uppercase tracking-[0.25em] text-ivory hover:bg-ivory hover:text-charcoal transition-colors"                >
+                  className="mt-8 inline-flex items-center gap-3 rounded-full bg-red-600 px-8 py-4 text-xs uppercase tracking-[0.25em] text-white hover:bg-red-700 hover:text-white transition-colors"                >
                   Book Appointment <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

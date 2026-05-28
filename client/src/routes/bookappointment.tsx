@@ -115,7 +115,7 @@ Please confirm this appointment at your earliest convenience.`;
       <section className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
           <div className="max-w-3xl">
-            <span className="text-[11px] uppercase tracking-[0.3em] text-blue">
+            <span className="text-[11px] uppercase tracking-[0.3em] text-red-600">
               Book Appointment
             </span>
             <h1 className="mt-4 font-display text-5xl md:text-6xl text-black leading-tight">
@@ -134,7 +134,7 @@ Please confirm this appointment at your earliest convenience.`;
           <div className="rounded-[2rem] border border-border bg-card p-10 shadow-soft">
             {submitted ? (
               <div className="text-center py-16">
-                <CheckCircle className="h-20 w-20 text-blue mx-auto mb-6" />
+                <CheckCircle className="h-20 w-20 text-red-600 mx-auto mb-6" />
                 <h2 className="font-display text-3xl text-black mb-4">
                   Appointment Request Sent!
                 </h2>
@@ -144,7 +144,7 @@ Please confirm this appointment at your earliest convenience.`;
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="mt-8 inline-flex items-center gap-3 rounded-full bg-black px-8 py-4 text-xs uppercase tracking-[0.25em] text-white hover:bg-blue transition-colors"
+                  className="mt-8 inline-flex items-center gap-3 rounded-full bg-black px-8 py-4 text-xs uppercase tracking-[0.25em] text-white hover:bg-red-600 transition-colors"
                 >
                   Book Another Appointment
                 </button>
@@ -256,7 +256,7 @@ Please confirm this appointment at your earliest convenience.`;
                 {/* Medical Information */}
                 <div>
                   <h3 className="font-display text-xl text-black mb-6 flex items-center gap-3">
-                    <MessageSquare className="h-5 w-5 text-blue" />
+                    <MessageSquare className="h-5 w-5 text-red-600" />
                     Medical Information
                   </h3>
                   <div className="space-y-5">
@@ -296,7 +296,7 @@ Please confirm this appointment at your earliest convenience.`;
                 <div className="pt-4">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-3 rounded-full bg-black px-8 py-4 text-xs uppercase tracking-[0.25em] text-white hover:bg-blue transition-colors"
+                    className="inline-flex items-center gap-3 rounded-full bg-black px-8 py-4 text-xs uppercase tracking-[0.25em] text-white hover:bg-red-600 transition-colors"
                   >
                     <MessageSquare className="h-4 w-4" />
                     Send Appointment Request via WhatsApp
@@ -335,9 +335,9 @@ function FormField({
 }) {
   return (
     <div>
-      <label className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground block mb-3">
+      <label className="text-[10px] uppercase tracking-[0.25em] text-gray-600 block mb-3">
         {label}
-        {required && <span className="text-red ml-1">*</span>}
+        {required && <span className="text-red-600 ml-1">*</span>}
       </label>
       <input
         type={type}
@@ -346,7 +346,7 @@ function FormField({
         onChange={onChange}
         placeholder={placeholder}
         required={required}
-        className="w-full rounded-2xl border border-input bg-background px-5 py-4 text-sm outline-none focus:border-blue transition-colors"
+        className="w-full rounded-2xl border border-input bg-background px-5 py-4 text-sm outline-none focus:border-red-600 transition-colors"
       />
     </div>
   );
@@ -369,9 +369,9 @@ function TextAreaField({
 }) {
   return (
     <div>
-      <label className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground block mb-3">
+      <label className="text-[10px] uppercase tracking-[0.25em] text-gray-600 block mb-3">
         {label}
-        {required && <span className="text-red ml-1">*</span>}
+        {required && <span className="text-red-600 ml-1">*</span>}
       </label>
       <textarea
         name={name}
@@ -380,7 +380,7 @@ function TextAreaField({
         placeholder={placeholder}
         required={required}
         rows={4}
-        className="w-full rounded-2xl border border-input bg-background px-5 py-4 text-sm outline-none focus:border-blue transition-colors resize-none"
+        className="w-full rounded-2xl border border-input bg-background px-5 py-4 text-sm outline-none focus:border-red-600 transition-colors resize-none"
       />
     </div>
   );

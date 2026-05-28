@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="relative mt-32 bg-charcoal text-ivory">      <div className="absolute inset-x-0 top-0 hairline" />
+    <footer className="relative mt-32 bg-charcoal text-white">      <div className="absolute inset-x-0 top-0 hairline" />
 
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 grid gap-14 md:grid-cols-4">
 
@@ -15,12 +15,12 @@ export function Footer() {
 
             <div>
               <p className="font-display text-xl">NMDC</p>
-              <p className="text-[10px] uppercase tracking-[0.3em] text-ivory/60">                Nazeer Maxillofacial & Dental Center
+              <p className="text-[10px] uppercase tracking-[0.3em] text-white/60">                Nazeer Maxillofacial & Dental Center
               </p>
             </div>
           </div>
 
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-ivory/70">            Led by Brig Dr Muhammad Nazeer Khan — BDS, MCPS, FCPS — with advanced fellowships in
+          <p className="mt-6 max-w-md text-sm leading-relaxed text-white/70">            Led by Brig Dr Muhammad Nazeer Khan — BDS, MCPS, FCPS — with advanced fellowships in
             maxillofacial surgery and medical education (MHPE, IPPCR), and serving as Member &
             Regional Faculty of AOCMF / AOPEER (Switzerland). NMDC represents a standard of
             precision-driven care in oral and maxillofacial surgery, combining international
@@ -35,7 +35,7 @@ export function Footer() {
             Explore
           </p>
 
-          <ul className="mt-6 space-y-3 text-sm text-ivory/80">            {[
+          <ul className="mt-6 space-y-3 text-sm text-white/80">            {[
               { to: "/", label: "Home" },
               { to: "/services", label: "Services" },
               { to: "/education", label: "Education" },
@@ -56,13 +56,13 @@ export function Footer() {
             Contact
           </p>
 
-          <ul className="mt-6 space-y-5 text-sm text-ivory/80">
+          <ul className="mt-6 space-y-5 text-sm text-white/80">
 
             {/* PHONE */}
             <li className="flex items-start gap-3">
-              <Phone className="mt-0.5 h-4 w-4 text-gold shrink-0" />
+              <Phone className="mt-0.5 h-4 w-4 text-red-600 shrink-0" />
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-ivory/40">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">
                   Phone
                 </p>
                 <a href="tel:0512715959" className="mt-1 inline-block hover:text-gold">                  051 2715959
@@ -72,9 +72,9 @@ export function Footer() {
 
             {/* WHATSAPP */}
             <li className="flex items-start gap-3">
-              <MessageCircle className="mt-0.5 h-4 w-4 text-gold shrink-0" />
+              <MessageCircle className="mt-0.5 h-4 w-4 text-red-600 shrink-0" />
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-ivory/40">                  WhatsApp
+                <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">                  WhatsApp
                 </p>
                 <a
                   href="https://wa.me/923336070227"
@@ -89,9 +89,9 @@ export function Footer() {
 
             {/* EMAIL */}
             <li className="flex items-start gap-3">
-              <Mail className="mt-0.5 h-4 w-4 text-gold shrink-0" />
+              <Mail className="mt-0.5 h-4 w-4 text-red-600 shrink-0" />
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-ivory/40">                  Email
+                <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">                  Email
                 </p>
                 <a
                   href="mailto:nazeermdclinic@gmail.com"
@@ -103,9 +103,9 @@ export function Footer() {
 
             {/* ADDRESS */}
             <li className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 text-gold shrink-0" />
+              <MapPin className="mt-0.5 h-4 w-4 text-red-600 shrink-0" />
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-ivory/40">                  Address
+                <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">                  Address
                 </p>
                 <p className="mt-1 leading-relaxed">
                   Office #222, 2nd Floor Rafay Mall,<br />
@@ -121,8 +121,8 @@ export function Footer() {
       </div>
 
       {/* BOTTOM BAR */}
-      <div className="border-t border-ivory/10">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-ivory/50">
+      <div className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/50">
           <p className="flex flex-wrap items-center gap-2 text-center md:text-left">
             <span>© {new Date().getFullYear()} Rexcore Team.</span>
 
@@ -130,7 +130,7 @@ export function Footer() {
 
             <a
               href="mailto:solutionrexcore@gmail.com"
-              className="text-ivory hover:text-white transition-colors underline underline-offset-4"            >
+              className="text-white hover:text-white transition-colors underline underline-offset-4"            >
               solutionrexcore@gmail.com
             </a>
 
@@ -138,7 +138,7 @@ export function Footer() {
 
             <a
               href="tel:+923392460805"
-              className="text-ivory hover:text-white transition-colors underline underline-offset-4"            >
+              className="text-white hover:text-white transition-colors underline underline-offset-4"            >
               +92 339 2460805
             </a>
           </p>

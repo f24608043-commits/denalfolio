@@ -1,12 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  X,
-  Plus,
-  Sparkles,
-  ShieldCheck,
-  HeartPulse,
-} from "lucide-react";
+import { X, Plus, Sparkles, ShieldCheck, HeartPulse } from "lucide-react";
 import { useState } from "react";
 import { Reveal } from "@/components/site/Reveal";
 
@@ -14,8 +8,7 @@ export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       {
-        title:
-          "Services — Dental & Maxillofacial | NMDC",
+        title: "Services — Dental & Maxillofacial | NMDC",
       },
       {
         name: "description",
@@ -28,17 +21,14 @@ export const Route = createFileRoute("/services")({
       },
       {
         property: "og:description",
-        content:
-          "Comprehensive dental and maxillofacial treatments at NMDC.",
+        content: "Comprehensive dental and maxillofacial treatments at NMDC.",
       },
       {
         property: "og:url",
         content: "/services",
       },
     ],
-    links: [
-      { rel: "canonical", href: "/services" },
-    ],
+    links: [{ rel: "canonical", href: "/services" }],
   }),
 
   component: ServicesPage,
@@ -64,10 +54,8 @@ type Service = {
 const dental: Service[] = [
   {
     title: "Dental Implants",
-    short:
-      "Permanent replacement for missing teeth.",
-    long:
-      "Single tooth implants, multiple implants, full-mouth rehabilitation and All-on-4 solutions using digital guided implant surgery and premium restorations.",
+    short: "Permanent replacement for missing teeth.",
+    long: "Single tooth implants, multiple implants, full-mouth rehabilitation and All-on-4 solutions using digital guided implant surgery and premium restorations.",
     duration: "1–3 visits",
     anaesthesia: "Local / Sedation",
     recovery: "Minimal",
@@ -75,10 +63,8 @@ const dental: Service[] = [
 
   {
     title: "Root Canal Treatment",
-    short:
-      "Save infected teeth without extraction.",
-    long:
-      "Microscope-assisted painless root canal treatment with rotary instruments for faster healing and long-term tooth preservation.",
+    short: "Save infected teeth without extraction.",
+    long: "Microscope-assisted painless root canal treatment with rotary instruments for faster healing and long-term tooth preservation.",
     duration: "1–2 visits",
     anaesthesia: "Local",
     recovery: "1–2 days",
@@ -86,10 +72,8 @@ const dental: Service[] = [
 
   {
     title: "Teeth Whitening",
-    short:
-      "Professional smile brightening treatments.",
-    long:
-      "Advanced whitening systems for removing stains and enhancing smile brightness safely without damaging enamel.",
+    short: "Professional smile brightening treatments.",
+    long: "Advanced whitening systems for removing stains and enhancing smile brightness safely without damaging enamel.",
     duration: "1 visit",
     anaesthesia: "None",
     recovery: "Immediate",
@@ -97,10 +81,8 @@ const dental: Service[] = [
 
   {
     title: "Smile Designing",
-    short:
-      "Custom smile transformation planning.",
-    long:
-      "Digital smile design with facial analysis, mockups and aesthetic planning for a naturally balanced smile.",
+    short: "Custom smile transformation planning.",
+    long: "Digital smile design with facial analysis, mockups and aesthetic planning for a naturally balanced smile.",
     duration: "2–4 visits",
     anaesthesia: "Minimal",
     recovery: "Minimal",
@@ -108,10 +90,8 @@ const dental: Service[] = [
 
   {
     title: "Veneers",
-    short:
-      "Porcelain shells for a perfect smile.",
-    long:
-      "Ultra-thin porcelain veneers for correcting discoloration, gaps, shape irregularities and worn teeth.",
+    short: "Porcelain shells for a perfect smile.",
+    long: "Ultra-thin porcelain veneers for correcting discoloration, gaps, shape irregularities and worn teeth.",
     duration: "2 visits",
     anaesthesia: "Local",
     recovery: "Minimal",
@@ -119,10 +99,8 @@ const dental: Service[] = [
 
   {
     title: "Crowns & Bridges",
-    short:
-      "Restore damaged or missing teeth.",
-    long:
-      "Premium zirconia and ceramic crowns and bridges crafted digitally for precise fit and natural aesthetics.",
+    short: "Restore damaged or missing teeth.",
+    long: "Premium zirconia and ceramic crowns and bridges crafted digitally for precise fit and natural aesthetics.",
     duration: "2 visits",
     anaesthesia: "Local",
     recovery: "Minimal",
@@ -130,10 +108,8 @@ const dental: Service[] = [
 
   {
     title: "Orthodontics & Braces",
-    short:
-      "Straighten teeth and improve bite.",
-    long:
-      "Metal braces, ceramic braces and clear aligners for children and adults with modern orthodontic planning.",
+    short: "Straighten teeth and improve bite.",
+    long: "Metal braces, ceramic braces and clear aligners for children and adults with modern orthodontic planning.",
     duration: "6–24 months",
     anaesthesia: "None",
     recovery: "Adjustment period",
@@ -141,10 +117,8 @@ const dental: Service[] = [
 
   {
     title: "Clear Aligners",
-    short:
-      "Invisible orthodontic correction.",
-    long:
-      "Custom transparent aligners for discreet teeth straightening with comfortable removable trays.",
+    short: "Invisible orthodontic correction.",
+    long: "Custom transparent aligners for discreet teeth straightening with comfortable removable trays.",
     duration: "6–18 months",
     anaesthesia: "None",
     recovery: "Minimal",
@@ -152,10 +126,8 @@ const dental: Service[] = [
 
   {
     title: "Scaling & Polishing",
-    short:
-      "Professional dental cleaning service.",
-    long:
-      "Deep cleaning procedures removing plaque, tartar and stains while improving gum health and fresh breath.",
+    short: "Professional dental cleaning service.",
+    long: "Deep cleaning procedures removing plaque, tartar and stains while improving gum health and fresh breath.",
     duration: "1 visit",
     anaesthesia: "None",
     recovery: "Immediate",
@@ -163,10 +135,8 @@ const dental: Service[] = [
 
   {
     title: "Gum Disease Treatment",
-    short:
-      "Advanced periodontal therapy.",
-    long:
-      "Laser-assisted gum treatments, deep cleaning and periodontal maintenance for healthy gums.",
+    short: "Advanced periodontal therapy.",
+    long: "Laser-assisted gum treatments, deep cleaning and periodontal maintenance for healthy gums.",
     duration: "1–3 visits",
     anaesthesia: "Local",
     recovery: "Few days",
@@ -174,10 +144,8 @@ const dental: Service[] = [
 
   {
     title: "Tooth Extraction",
-    short:
-      "Safe and comfortable tooth removal.",
-    long:
-      "Simple and surgical extractions performed with modern minimally invasive techniques.",
+    short: "Safe and comfortable tooth removal.",
+    long: "Simple and surgical extractions performed with modern minimally invasive techniques.",
     duration: "1 visit",
     anaesthesia: "Local",
     recovery: "2–5 days",
@@ -185,10 +153,8 @@ const dental: Service[] = [
 
   {
     title: "Pediatric Dentistry",
-    short:
-      "Gentle dental care for children.",
-    long:
-      "Child-friendly preventive and restorative treatments including fluoride therapy and cavity management.",
+    short: "Gentle dental care for children.",
+    long: "Child-friendly preventive and restorative treatments including fluoride therapy and cavity management.",
     duration: "1 visit",
     anaesthesia: "Minimal",
     recovery: "Immediate",
@@ -196,10 +162,8 @@ const dental: Service[] = [
 
   {
     title: "Dentures",
-    short:
-      "Comfortable replacement for missing teeth.",
-    long:
-      "Complete and partial dentures designed for aesthetics, comfort and proper chewing function.",
+    short: "Comfortable replacement for missing teeth.",
+    long: "Complete and partial dentures designed for aesthetics, comfort and proper chewing function.",
     duration: "2–4 visits",
     anaesthesia: "None",
     recovery: "Adjustment period",
@@ -207,10 +171,8 @@ const dental: Service[] = [
 
   {
     title: "Dental Fillings",
-    short:
-      "Restore cavities naturally.",
-    long:
-      "Composite tooth-colored fillings restoring strength and appearance after decay removal.",
+    short: "Restore cavities naturally.",
+    long: "Composite tooth-colored fillings restoring strength and appearance after decay removal.",
     duration: "1 visit",
     anaesthesia: "Local",
     recovery: "Immediate",
@@ -218,10 +180,8 @@ const dental: Service[] = [
 
   {
     title: "Emergency Dentistry",
-    short:
-      "Urgent dental pain and trauma care.",
-    long:
-      "Immediate treatment for severe tooth pain, swelling, broken teeth and dental emergencies.",
+    short: "Urgent dental pain and trauma care.",
+    long: "Immediate treatment for severe tooth pain, swelling, broken teeth and dental emergencies.",
     duration: "Immediate",
     anaesthesia: "Local",
     recovery: "Depends",
@@ -235,10 +195,8 @@ const dental: Service[] = [
 const maxillofacial: Service[] = [
   {
     title: "Jaw Surgery",
-    short:
-      "Correct jaw alignment and function.",
-    long:
-      "Orthognathic surgery for correcting bite issues, facial imbalance, speech and chewing problems.",
+    short: "Correct jaw alignment and function.",
+    long: "Orthognathic surgery for correcting bite issues, facial imbalance, speech and chewing problems.",
     duration: "Major procedure",
     anaesthesia: "General",
     recovery: "2–6 weeks",
@@ -246,10 +204,8 @@ const maxillofacial: Service[] = [
 
   {
     title: "Wisdom Tooth Surgery",
-    short:
-      "Removal of impacted wisdom teeth.",
-    long:
-      "Advanced surgical extraction with minimal trauma and faster healing techniques.",
+    short: "Removal of impacted wisdom teeth.",
+    long: "Advanced surgical extraction with minimal trauma and faster healing techniques.",
     duration: "1 visit",
     anaesthesia: "Local / Sedation",
     recovery: "3–7 days",
@@ -257,10 +213,8 @@ const maxillofacial: Service[] = [
 
   {
     title: "Facial Trauma Surgery",
-    short:
-      "Treatment of facial injuries and fractures.",
-    long:
-      "Comprehensive management of jaw fractures, facial bone injuries and soft tissue trauma reconstruction.",
+    short: "Treatment of facial injuries and fractures.",
+    long: "Comprehensive management of jaw fractures, facial bone injuries and soft tissue trauma reconstruction.",
     duration: "Complex",
     anaesthesia: "General",
     recovery: "Several weeks",
@@ -268,10 +222,8 @@ const maxillofacial: Service[] = [
 
   {
     title: "Facial Reconstruction",
-    short:
-      "Restore facial aesthetics and function.",
-    long:
-      "Reconstructive surgery following trauma, tumors or congenital facial deformities.",
+    short: "Restore facial aesthetics and function.",
+    long: "Reconstructive surgery following trauma, tumors or congenital facial deformities.",
     duration: "Complex",
     anaesthesia: "General",
     recovery: "Several weeks",
@@ -279,10 +231,8 @@ const maxillofacial: Service[] = [
 
   {
     title: "TMJ Treatment",
-    short:
-      "Relief from jaw joint pain.",
-    long:
-      "Comprehensive management of TMJ disorders including splints, therapy and surgical procedures.",
+    short: "Relief from jaw joint pain.",
+    long: "Comprehensive management of TMJ disorders including splints, therapy and surgical procedures.",
     duration: "Varies",
     anaesthesia: "Local / General",
     recovery: "Depends",
@@ -290,10 +240,8 @@ const maxillofacial: Service[] = [
 
   {
     title: "Oral Cancer Screening",
-    short:
-      "Early detection and diagnosis.",
-    long:
-      "Clinical examination and biopsy procedures for suspicious oral lesions and cancers.",
+    short: "Early detection and diagnosis.",
+    long: "Clinical examination and biopsy procedures for suspicious oral lesions and cancers.",
     duration: "1 visit",
     anaesthesia: "Minimal",
     recovery: "Minimal",
@@ -301,10 +249,8 @@ const maxillofacial: Service[] = [
 
   {
     title: "Cyst & Tumor Removal",
-    short:
-      "Surgical removal of oral lesions.",
-    long:
-      "Diagnosis and treatment of cysts, benign tumors and oral pathological conditions.",
+    short: "Surgical removal of oral lesions.",
+    long: "Diagnosis and treatment of cysts, benign tumors and oral pathological conditions.",
     duration: "1–2 visits",
     anaesthesia: "Local / General",
     recovery: "1–2 weeks",
@@ -312,10 +258,8 @@ const maxillofacial: Service[] = [
 
   {
     title: "Facial Aesthetic Procedures",
-    short:
-      "Enhance facial balance and appearance.",
-    long:
-      "Non-surgical and surgical facial aesthetic procedures improving harmony and rejuvenation.",
+    short: "Enhance facial balance and appearance.",
+    long: "Non-surgical and surgical facial aesthetic procedures improving harmony and rejuvenation.",
     duration: "Varies",
     anaesthesia: "Minimal",
     recovery: "Minimal",
@@ -323,10 +267,8 @@ const maxillofacial: Service[] = [
 
   {
     title: "Bone Grafting",
-    short:
-      "Restore bone for implants and surgery.",
-    long:
-      "Advanced grafting procedures for rebuilding jawbone lost due to trauma or tooth loss.",
+    short: "Restore bone for implants and surgery.",
+    long: "Advanced grafting procedures for rebuilding jawbone lost due to trauma or tooth loss.",
     duration: "1–2 visits",
     anaesthesia: "Local / Sedation",
     recovery: "1–2 weeks",
@@ -334,10 +276,8 @@ const maxillofacial: Service[] = [
 
   {
     title: "Sinus Lift Surgery",
-    short:
-      "Prepare upper jaw for implants.",
-    long:
-      "Specialized sinus augmentation procedures creating adequate bone height for implants.",
+    short: "Prepare upper jaw for implants.",
+    long: "Specialized sinus augmentation procedures creating adequate bone height for implants.",
     duration: "1 visit",
     anaesthesia: "Local",
     recovery: "1 week",
@@ -349,97 +289,104 @@ const maxillofacial: Service[] = [
 ========================================================= */
 
 function ServicesPage() {
-  const [tab, setTab] = useState<
-    "dental" | "maxillofacial"
-  >("dental");
+  const [tab, setTab] = useState<"dental" | "maxillofacial">("dental");
 
-  const [open, setOpen] =
-    useState<Service | null>(null);
+  const [open, setOpen] = useState<Service | null>(null);
 
-  const list =
-    tab === "dental"
-      ? dental
-      : maxillofacial;
+  const list = tab === "dental" ? dental : maxillofacial;
 
   return (
     <div className="pt-32 pb-28 bg-[#f7f6f4] min-h-screen overflow-hidden">
-
       {/* =========================================================
-          HERO SECTION
+          HERO SECTION (NMDC-style)
       ========================================================= */}
 
-      <section className="mx-auto max-w-7xl px-6 lg:px-10">
+      <section
+        className="relative mx-auto max-w-7xl px-6 lg:px-10 pt-10 pb-6"
+        aria-label="Services hero"
+      >
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(247, 249, 253, 0.9), rgba(247, 249, 253, 0.7)), url('https://lh3.googleusercontent.com/aida/ADBb0uiDcKkcLmmIGefvcFZNXFeBvMJYrOGZkLb21pn0RsAItNHcYqzonrWrwQBKVzIOGJWq11tj2aRwIZJvvKh-799Qw6HPHnpskH4kVGoePCjvCKAYDOTrQfJB3f943cTQbbvd7ZhFMX0Qu8lAUlDJmPSyQvqe8CwjZPmlXr9jKyceUzZY0CQhMbu2_Iri_gL86SzVBrRP8gTo2cVg1T1VLLLIvyeNB8i4sBy0J78GfsGhDCiaJbKAUYMD3w')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
 
         <Reveal>
           <div className="text-center max-w-5xl mx-auto">
-
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
             >
-              <span className="inline-flex items-center gap-2 bg-black text-white px-5 py-2 rounded-full text-xs uppercase tracking-[0.3em]">
+              {/* Badge */}
+              <span className="inline-flex items-center gap-2 bg-black/95 text-white px-6 py-2 rounded-full text-[12px] uppercase tracking-[0.3em]">
                 <Sparkles className="w-4 h-4" />
-                NMDC Services
+                Our Services
               </span>
 
-              <h1 className="mt-8 text-5xl md:text-7xl font-bold leading-tight text-black">
-                Complete Dental &
-                <span className="block text-neutral-500">
-                  Maxillofacial Care
+              {/* Heading */}
+              <h1 className="mt-8 text-5xl md:text-7xl font-bold leading-[1.05] tracking-tight text-black">
+                Complete Dental
+                <span className="block not-italic font-normal text-neutral-500">
+                  &amp; Maxillofacial Care
                 </span>
               </h1>
 
+              {/* Description */}
               <p className="mt-8 text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto">
-                NMDC provides advanced dental,
-                cosmetic and maxillofacial
-                treatments using modern technology,
-                precision surgery and patient-focused
-                care.
+                Advanced dental treatments, cosmetic enhancement, and specialist maxillofacial
+                surgery delivered with clinical precision and patient-focused care.
               </p>
 
-              {/* STATS */}
+              {/* Segment control (bigger + centered like reference) */}
+              <div className="mt-10 flex justify-center">
+                <div className="flex p-1 bg-white/70 border border-black/5 rounded-full w-full max-w-xs shadow-sm">
+                  {(["dental", "maxillofacial"] as const).map((t) => {
+                    const active = tab === t;
+                    return (
+                      <button
+                        key={t}
+                        onClick={() => setTab(t)}
+                        className={
+                          "flex-1 py-3 px-6 rounded-full text-[12px] font-semibold transition-all duration-300 " +
+                          (active ? "bg-black text-white" : "text-gray-600 hover:text-black")
+                        }
+                      >
+                        {t === "dental" ? "DENTAL" : "MAXILLO"}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
+              {/* Stats */}
               <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-5">
-
-                <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">
-                  <HeartPulse className="w-7 h-7 mx-auto" />
-                  <h3 className="mt-4 text-3xl font-bold">
-                    25+
-                  </h3>
-                  <p className="text-sm text-gray-500">
-                    Treatments
-                  </p>
+                <div className="bg-white/80 backdrop-blur rounded-3xl p-6 border border-outline-variant/20 shadow-sm">
+                  <HeartPulse className="w-7 h-7 mx-auto text-black" />
+                  <h3 className="mt-4 text-3xl font-bold text-black">25+</h3>
+                  <p className="text-sm text-gray-600">Treatments</p>
                 </div>
 
-                <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">
-                  <ShieldCheck className="w-7 h-7 mx-auto" />
-                  <h3 className="mt-4 text-3xl font-bold">
-                    100%
-                  </h3>
-                  <p className="text-sm text-gray-500">
-                    Safety Focused
-                  </p>
+                <div className="bg-white/80 backdrop-blur rounded-3xl p-6 border border-outline-variant/20 shadow-sm">
+                  <ShieldCheck className="w-7 h-7 mx-auto text-black" />
+                  <h3 className="mt-4 text-3xl font-bold text-black">100%</h3>
+                  <p className="text-sm text-gray-600">Safety Focus</p>
                 </div>
 
-                <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">
-                  <Sparkles className="w-7 h-7 mx-auto" />
-                  <h3 className="mt-4 text-3xl font-bold">
-                    Modern
-                  </h3>
-                  <p className="text-sm text-gray-500">
-                    Technology
-                  </p>
+                <div className="bg-white/80 backdrop-blur rounded-3xl p-6 border border-outline-variant/20 shadow-sm">
+                  <Sparkles className="w-7 h-7 mx-auto text-black" />
+                  <h3 className="mt-4 text-3xl font-bold text-black">Modern</h3>
+                  <p className="text-sm text-gray-600">Technology</p>
                 </div>
 
-                <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">
-                  <HeartPulse className="w-7 h-7 mx-auto" />
-                  <h3 className="mt-4 text-3xl font-bold">
-                    Expert
-                  </h3>
-                  <p className="text-sm text-gray-500">
-                    Specialists
-                  </p>
+                <div className="bg-white/80 backdrop-blur rounded-3xl p-6 border border-outline-variant/20 shadow-sm">
+                  <HeartPulse className="w-7 h-7 mx-auto text-black" />
+                  <h3 className="mt-4 text-3xl font-bold text-black">Expert</h3>
+                  <p className="text-sm text-gray-600">Specialists</p>
                 </div>
               </div>
             </motion.div>
@@ -452,35 +399,29 @@ function ServicesPage() {
 
         <div className="mt-20 flex justify-center">
           <div className="inline-flex rounded-full bg-white border border-gray-200 p-2 shadow-sm">
+            {(["dental", "maxillofacial"] as const).map((t) => (
+              <button
+                key={t}
+                onClick={() => setTab(t)}
+                className={`relative px-8 py-3 rounded-full text-sm font-medium capitalize transition-all duration-300 ${
+                  tab === t ? "text-white" : "text-gray-600"
+                }`}
+              >
+                {tab === t && (
+                  <motion.div
+                    layoutId="tab-bg"
+                    className="absolute inset-0 bg-black rounded-full"
+                    transition={{
+                      type: "spring",
+                      stiffness: 300,
+                      damping: 30,
+                    }}
+                  />
+                )}
 
-            {(["dental", "maxillofacial"] as const).map(
-              (t) => (
-                <button
-                  key={t}
-                  onClick={() => setTab(t)}
-                  className={`relative px-8 py-3 rounded-full text-sm font-medium capitalize transition-all duration-300 ${tab === t
-                      ? "text-white"
-                      : "text-gray-600"
-                    }`}
-                >
-                  {tab === t && (
-                    <motion.div
-                      layoutId="tab-bg"
-                      className="absolute inset-0 bg-black rounded-full"
-                      transition={{
-                        type: "spring",
-                        stiffness: 300,
-                        damping: 30,
-                      }}
-                    />
-                  )}
-
-                  <span className="relative z-10">
-                    {t}
-                  </span>
-                </button>
-              )
-            )}
+                <span className="relative z-10">{t}</span>
+              </button>
+            ))}
           </div>
         </div>
         {/* =========================================================
@@ -488,22 +429,18 @@ function ServicesPage() {
         ========================================================= */}
 
         <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
-
           {list.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.04}>
-
               <motion.button
                 whileHover={{ y: -8 }}
                 transition={{ duration: 0.25 }}
                 onClick={() => setOpen(s)}
-                className="group text-left w-full h-full bg-white rounded-[2rem] border border-gray-200 p-8 hover:shadow-2xl transition-all duration-500 relative overflow-hidden"
+                className="group text-left w-full h-full bg-gray-100 rounded-[2rem] border border-gray-200 p-8 hover:shadow-2xl transition-all duration-500 relative overflow-hidden"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-black/[0.03] rounded-full blur-3xl" />
 
                 <div className="relative z-10">
-
                   <div className="flex items-center justify-between">
-
                     <span className="text-[11px] uppercase tracking-[0.3em] text-gray-400">
                       {tab}
                     </span>
@@ -513,22 +450,14 @@ function ServicesPage() {
                     </div>
                   </div>
 
-                  <h3 className="mt-7 text-2xl font-bold leading-snug text-black">
-                    {s.title}
-                  </h3>
+                  <h3 className="mt-7 text-2xl font-bold leading-snug text-black">{s.title}</h3>
 
-                  <p className="mt-4 text-gray-600 leading-relaxed">
-                    {s.short}
-                  </p>
+                  <p className="mt-4 text-gray-600 leading-relaxed">{s.short}</p>
 
                   <div className="mt-8 flex items-center justify-between text-sm">
-                    <span className="text-gray-400">
-                      View Details
-                    </span>
+                    <span className="text-gray-400">View Details</span>
 
-                    <span className="font-medium">
-                      →
-                    </span>
+                    <span className="font-medium">→</span>
                   </div>
                 </div>
               </motion.button>
@@ -567,9 +496,7 @@ function ServicesPage() {
                 y: 20,
               }}
               transition={{ duration: 0.3 }}
-              onClick={(e) =>
-                e.stopPropagation()
-              }
+              onClick={(e) => e.stopPropagation()}
               className="relative bg-white w-full max-w-3xl rounded-[2rem] p-10 overflow-hidden"
             >
               <button
@@ -583,44 +510,27 @@ function ServicesPage() {
                 {tab}
               </span>
 
-              <h2 className="mt-6 text-5xl font-bold leading-tight">
-                {open.title}
-              </h2>
+              <h2 className="mt-6 text-5xl font-bold leading-tight">{open.title}</h2>
 
-              <p className="mt-8 text-gray-700 leading-8 text-lg">
-                {open.long}
-              </p>
+              <p className="mt-8 text-gray-700 leading-8 text-lg">{open.long}</p>
 
               <div className="mt-10 grid md:grid-cols-3 gap-5">
-
                 <div className="rounded-2xl border border-gray-200 p-6">
-                  <p className="text-xs uppercase tracking-[0.2em] text-gray-400">
-                    Duration
-                  </p>
+                  <p className="text-xs uppercase tracking-[0.2em] text-gray-400">Duration</p>
 
-                  <h4 className="mt-3 text-xl font-semibold">
-                    {open.duration}
-                  </h4>
+                  <h4 className="mt-3 text-xl font-semibold">{open.duration}</h4>
                 </div>
 
                 <div className="rounded-2xl border border-gray-200 p-6">
-                  <p className="text-xs uppercase tracking-[0.2em] text-gray-400">
-                    Anaesthesia
-                  </p>
+                  <p className="text-xs uppercase tracking-[0.2em] text-gray-400">Anaesthesia</p>
 
-                  <h4 className="mt-3 text-xl font-semibold">
-                    {open.anaesthesia}
-                  </h4>
+                  <h4 className="mt-3 text-xl font-semibold">{open.anaesthesia}</h4>
                 </div>
 
                 <div className="rounded-2xl border border-gray-200 p-6">
-                  <p className="text-xs uppercase tracking-[0.2em] text-gray-400">
-                    Recovery
-                  </p>
+                  <p className="text-xs uppercase tracking-[0.2em] text-gray-400">Recovery</p>
 
-                  <h4 className="mt-3 text-xl font-semibold">
-                    {open.recovery}
-                  </h4>
+                  <h4 className="mt-3 text-xl font-semibold">{open.recovery}</h4>
                 </div>
               </div>
             </motion.div>

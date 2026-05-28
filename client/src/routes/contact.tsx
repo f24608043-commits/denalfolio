@@ -55,15 +55,15 @@ function ContactPage() {
 
         {/* HEADER */}
         <Reveal>
-          <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+          <span className="text-[11px] uppercase tracking-[0.3em] text-red-600">
             Contact
           </span>
 
-          <h1 className="mt-4 font-display text-5xl md:text-6xl text-charcoal">
+          <h1 className="mt-4 font-display text-5xl md:text-6xl text-black">
             Reserve a private consultation.
           </h1>
 
-          <p className="mt-6 max-w-2xl text-charcoal/70">            Reach out by phone, WhatsApp or the form below. We respond within one business day.
+          <p className="mt-6 max-w-2xl text-black/70">            Reach out by phone, WhatsApp or the form below. We respond within one business day.
           </p>
         </Reveal>
 
@@ -72,9 +72,9 @@ function ContactPage() {
 
           {/* LEFT SIDE */}
           <Reveal className="lg:col-span-5">
-            <div className="rounded-[2rem] bg-charcoal text-ivory p-10 relative overflow-hidden">
+            <div className="rounded-[2rem] bg-black text-white p-10 relative overflow-hidden">
 
-              <div className="absolute -top-20 -right-20 h-64 w-64 bg-gold/20 blur-3xl" />
+              <div className="absolute -top-20 -right-20 h-64 w-64 bg-red-600/20 blur-3xl" />
               <p className="font-display text-2xl">Get in touch</p>
 
               <ul className="mt-10 space-y-7">
@@ -86,7 +86,7 @@ function ContactPage() {
               </ul>
 
               {/* ✅ FIXED MAP (YOUR EXACT CODE) */}
-              <div className="mt-12 rounded-2xl overflow-hidden border border-ivory/10 relative group">
+              <div className="mt-12 rounded-2xl overflow-hidden border border-white/10 relative group">
                 {/* MAP PREVIEW */}
                 <iframe
                   title="NMDC Exact Location"
@@ -117,11 +117,11 @@ function ContactPage() {
               onSubmit={handleSubmit}
               className="rounded-[2rem] border border-border bg-card p-10 shadow-soft"
             >
-              <p className="font-display text-2xl text-charcoal">
+              <p className="font-display text-2xl text-black">
                 Book an appointment
               </p>
 
-              <p className="mt-2 text-sm text-charcoal/60">                Sent directly to WhatsApp instantly.
+              <p className="mt-2 text-sm text-black/60">                Sent directly to WhatsApp instantly.
               </p>
 
               <div className="mt-8 grid sm:grid-cols-2 gap-5">
@@ -161,7 +161,7 @@ function ContactPage() {
 
               <button
                 type="submit"
-                className="mt-8 inline-flex items-center gap-3 rounded-full bg-charcoal px-8 py-4 text-xs uppercase tracking-[0.25em] text-ivory hover:bg-gold transition"              >
+                className="mt-8 inline-flex items-center gap-3 rounded-full bg-black px-8 py-4 text-xs uppercase tracking-[0.25em] text-white hover:bg-red-600 transition"              >
                 {sent ? "Opening WhatsApp..." : "Request Appointment"}
               </button>
             </form>
@@ -177,7 +177,7 @@ function ContactPage() {
 function Item({ icon: Icon, label, value, href }: any) {
   return (
     <li className="flex items-center gap-4">
-      <span className="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-gold">        <Icon className="h-4 w-4" />
+      <span className="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-red-600">        <Icon className="h-4 w-4" />
       </span>
       <div>
         <p className="text-[10px] uppercase text-white/50">{label}</p>

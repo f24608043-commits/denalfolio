@@ -46,20 +46,20 @@ function ReviewsPage() {
     <div className="pt-32 pb-24">
       <section className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
-          <span className="text-[11px] uppercase tracking-[0.3em] text-gold">Patient Stories</span>
-          <h1 className="mt-4 font-display text-5xl md:text-6xl text-charcoal max-w-3xl leading-tight">
+          <span className="text-[11px] uppercase tracking-[0.3em] text-red-600">Patient Stories</span>
+          <h1 className="mt-4 font-display text-5xl md:text-6xl text-black max-w-3xl leading-tight">
             Voices from across Pakistan.
           </h1>
-          <p className="mt-6 max-w-2xl text-charcoal/70">            More than 5,000 patients have trusted NMDC with their care. A selection of
+          <p className="mt-6 max-w-2xl text-black/70">            More than 5,000 patients have trusted NMDC with their care. A selection of
             their words, shared with permission.
           </p>
           <div className="mt-8 flex items-center gap-6">
-            <div className="flex items-center gap-0.5 text-gold">              {Array.from({ length: 5 }).map((_, i) => (
+            <div className="flex items-center gap-0.5 text-red-600">              {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="h-5 w-5 fill-current" />
               ))}
             </div>
-            <p className="text-sm text-charcoal/70">
-              <span className="font-display text-lg text-charcoal">4.9</span> average from 200+ verified reviews            </p>
+            <p className="text-sm text-black/70">
+              <span className="font-display text-lg text-black">4.9</span> average from 200+ verified reviews            </p>
           </div>
         </Reveal>
       </section>
@@ -85,8 +85,8 @@ function ReviewsPage() {
       <section className="mx-auto max-w-3xl px-6 lg:px-10 mt-28">
         <Reveal>
           <div className="rounded-[2rem] border border-border bg-card p-10 shadow-soft">
-            <span className="text-[11px] uppercase tracking-[0.3em] text-gold">Share Your Experience</span>
-            <h2 className="mt-4 font-display text-3xl md:text-4xl text-charcoal">              Write us a review
+            <span className="text-[11px] uppercase tracking-[0.3em] text-red-600">Share Your Experience</span>
+            <h2 className="mt-4 font-display text-3xl md:text-4xl text-black">              Write us a review
             </h2>
             <ReviewForm />
           </div>
@@ -98,15 +98,15 @@ function ReviewsPage() {
 
 function ReviewCard({ r }: { r: (typeof reviews)[number] }) {
   return (
-    <div className="h-full rounded-3xl border border-border bg-card p-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-luxury hover:border-gold/40">
-      <Quote className="h-5 w-5 text-gold" />
-      <p className="mt-5 text-[15px] leading-relaxed text-charcoal/80">"{r.text}"</p>
-      <div className="mt-8 flex items-center justify-between">
+    <div className="h-full rounded-3xl border border-border bg-card p-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg hover:border-red-600/40">
+      <Quote className="h-5 w-5 text-red-600" />
+      <p className="mt-5 text-[15px] leading-relaxed text-black/80">"{ r.text}"</p>
+      <div className="mt-6 flex items-center justify-between">
         <div>
-          <p className="font-display text-lg text-charcoal">{r.name}</p>
+          <p className="font-display text-lg text-black">{r.name}</p>
           <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{r.city}</p>
         </div>
-        <div className="flex gap-0.5 text-gold">          {Array.from({ length: r.rating }).map((_, k) => (
+        <div className="flex gap-0.5 text-red-600">          {Array.from({ length: r.rating }).map((_, k) => (
             <Star key={k} className="h-3.5 w-3.5 fill-current" />
           ))}
         </div>
@@ -161,7 +161,7 @@ function ReviewForm() {
               className="transition-transform hover:scale-110"
               aria-label={`${n} stars`}
             >
-              <Star className={`h-7 w-7 ${n <= rating ? "fill-gold text-gold" : "text-muted-foreground"}`} />            </button>
+              <Star className={`h-7 w-7 ${n <= rating ? "fill-red-600 text-red-600" : "text-gray-300"}`} />            </button>
           ))}
         </div>
       </div>
@@ -171,11 +171,11 @@ function ReviewForm() {
           rows={5}
           required
           placeholder="Tell us about your experience at NMDC..."
-          className="mt-3 w-full rounded-2xl border border-input bg-background px-5 py-4 text-sm outline-none focus:border-gold transition-colors resize-none"        />
+          className="mt-3 w-full rounded-2xl border border-input bg-background px-5 py-4 text-sm outline-none focus:border-red-600 transition-colors resize-none"        />
       </div>
       <button
         type="submit"
-        className="inline-flex items-center gap-3 rounded-full bg-charcoal px-7 py-4 text-xs uppercase tracking-[0.25em] text-ivory hover:bg-gold transition-colors"      >
+        className="inline-flex items-center gap-3 rounded-full bg-black px-7 py-4 text-xs uppercase tracking-[0.25em] text-white hover:bg-red-600 transition-colors"      >
         {sent ? "Thank you — review submitted" : "Submit Review"}
       </button>
     </form>
@@ -190,7 +190,7 @@ function Field({ label, placeholder, type = "text" }: { label: string; placehold
         type={type}
         required
         placeholder={placeholder}
-        className="mt-3 w-full rounded-2xl border border-input bg-background px-5 py-4 text-sm outline-none focus:border-gold transition-colors"      />
+        className="mt-3 w-full rounded-2xl border border-input bg-background px-5 py-4 text-sm outline-none focus:border-red-600 transition-colors"      />
     </div>
   );
 }
