@@ -63,7 +63,8 @@ function ContactPage() {
             Reserve a private consultation.
           </h1>
 
-          <p className="mt-6 max-w-2xl text-black/70">            Reach out by phone, WhatsApp or the form below. We respond within one business day.
+          <p className="mt-6 max-w-2xl text-black/70">
+            Reach out by phone or WhatsApp, or use the form below. We respond within one business day.
           </p>
         </Reveal>
 
@@ -113,23 +114,28 @@ function ContactPage() {
 
           {/* RIGHT FORM */}
           <Reveal className="lg:col-span-7" delay={0.1}>
-            <form
-              onSubmit={handleSubmit}
-              className="rounded-[2rem] border border-border bg-card p-10 shadow-soft"
-            >
-              <p className="font-display text-2xl text-black">
-                Book an appointment
-              </p>
+            <div className="grid gap-8">
+              {/* Removed TiltedCard image as requested */}
 
-              <p className="mt-2 text-sm text-black/60">                Sent directly to WhatsApp instantly.
-              </p>
+              <form
+                onSubmit={handleSubmit}
+                style={{ transformStyle: "preserve-3d" }}
+                className="rounded-[2rem] border border-border bg-card p-10 shadow-soft transform-gpu transition duration-500 ease-out hover:scale-[1.02] hover:[transform:perspective(1400px)_rotateX(3deg)_rotateY(-2deg)] hover:shadow-[0_40px_90px_rgba(0,0,0,0.16)]"
+              >
+                <p className="font-display text-2xl text-black">
+                  Book an appointment
+                </p>
 
-              <div className="mt-8 grid sm:grid-cols-2 gap-5">
-                <Field name="name" label="Full name" placeholder="Your name" />
-                <Field name="phone" label="Phone" placeholder="0333xxxxxxx" type="tel" />
-                <Field name="email" label="Email" placeholder="email@example.com" type="email" />
-                <Field name="date" label="Preferred date" type="date" />
-              </div>
+                <p className="mt-2 text-sm text-black/60">
+                  Sent directly to WhatsApp instantly.
+                </p>
+
+                <div className="mt-8 grid sm:grid-cols-2 gap-5">
+                  <Field name="name" label="Full name" placeholder="Your name" />
+                  <Field name="phone" label="Phone" placeholder="0333xxxxxxx" type="tel" />
+                  <Field name="email" label="Email" placeholder="email@example.com" type="email" />
+                  <Field name="date" label="Preferred date" type="date" />
+                </div>
 
               <div className="mt-5">
                 <label className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
@@ -161,13 +167,15 @@ function ContactPage() {
 
               <button
                 type="submit"
-                className="mt-8 inline-flex items-center gap-3 rounded-full bg-black px-8 py-4 text-xs uppercase tracking-[0.25em] text-white hover:bg-red-600 transition"              >
+                className="mt-8 inline-flex items-center gap-3 rounded-full bg-black px-8 py-4 text-xs uppercase tracking-[0.25em] text-white hover:bg-red-600 transition"
+              >
                 {sent ? "Opening WhatsApp..." : "Request Appointment"}
               </button>
             </form>
-          </Reveal>
+          </div>
+        </Reveal>
 
-        </div>
+      </div>
       </section>
     </div>
   );

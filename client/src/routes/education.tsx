@@ -1,11 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Play,
-  BookOpen,
-  X,
-  ArrowRight,
-} from "lucide-react";
+import { Play, BookOpen, X, ArrowRight, Search } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { Reveal } from "@/components/site/Reveal";
 
@@ -17,123 +12,125 @@ export const Route = createFileRoute("/education")({
    🎥 VIDEOS DATA
 ========================================================= */
 
-const videoCategories = [
-  "All Videos",
-  "Implants",
-  "Cosmetic",
-  "Hygiene",
-  "Surgery",
+const videoCategories = ["All Videos", "Implants", "Cosmetic", "Hygiene", "Surgery"];
+
+// ====== Education Videos (uses admin panel videos as the source of truth) ======
+// Admin panel writes to Supabase table `videos`.
+// This page attempts to read videos; if not available (e.g. env not set), we show
+// 2 featured videos.
+
+const fallbackVideos = [
+  {
+    id: 'fallback-1',
+    title: 'Everything You Need to Know About Dental Implants',
+    cat: 'Implants',
+    thumbnailUrl: 'https://img.youtube.com/vi/N4v8yVYyZ0Q/hqdefault.jpg',
+    youtubeEmbedUrl: 'https://www.youtube.com/embed/N4v8yVYyZ0Q',
+    youtubeWatchUrl: 'https://www.youtube.com/watch?v=N4v8yVYyZ0Q',
+  },
+  {
+    id: 'fallback-2',
+    title: 'Root Canal Procedure Explained',
+    cat: 'Surgery',
+    thumbnailUrl: 'https://img.youtube.com/vi/2nqzV1y9c2A/hqdefault.jpg',
+    youtubeEmbedUrl: 'https://www.youtube.com/embed/2nqzV1y9c2A',
+    youtubeWatchUrl: 'https://www.youtube.com/watch?v=2nqzV1y9c2A',
+  },
 ];
 
-const videoTopics = [
-  "Dental Implants Explained",
-  "Teeth Whitening Guide",
-  "Root Canal Procedure",
-  "Braces & Aligners",
-  "Wisdom Tooth Removal",
-  "Gum Disease Treatment",
-  "Smile Design Process",
-  "Dental Cleaning Routine",
-];
+type VideoCard = {
+  id: string | number;
+  title: string;
+  cat: string;
+  thumbnailUrl?: string;
+  youtubeEmbedUrl: string;
+  youtubeWatchUrl: string;
+};
 
-const videos = Array.from({ length: 24 }, (_, i) => {
-  const topic = videoTopics[i % videoTopics.length];
-  const cat = videoCategories[(i % (videoCategories.length - 1)) + 1];
+function toYouTubeCard(video: any): VideoCard | null {
+  // adminApi uses field `youtube_url`.
+  const title = video?.title;
+  const cat = video?.category || 'general';
+  const youtubeUrl = video?.youtube_url;
 
-  return {
-    id: i + 1,
-    title: `${topic} #${i + 1}`,
-    cat,
-    youtube: `https://www.youtube.com/results?search_query=${encodeURIComponent(
-      topic
-    )}`,
-  };
-});
+  if (!title || !youtubeUrl) return null;
+
+  try {
+    const u = new URL(youtubeUrl);
+    const v = u.searchParams.get('v');
+    if (v) {
+      return {
+        id: video.id ?? title,
+        title,
+        cat,
+        thumbnailUrl: `https://img.youtube.com/vi/${v}/hqdefault.jpg`,
+        youtubeEmbedUrl: `https://www.youtube.com/embed/${v}`,
+        youtubeWatchUrl: `https://www.youtube.com/watch?v=${v}`,
+      };
+    }
+
+    const parts = u.pathname.split('/').filter(Boolean);
+    const last = parts[parts.length - 1];
+    if (last) {
+      return {
+        id: video.id ?? title,
+        title,
+        cat,
+        thumbnailUrl: `https://img.youtube.com/vi/${last}/hqdefault.jpg`,
+        youtubeEmbedUrl: `https://www.youtube.com/embed/${last}`,
+        youtubeWatchUrl: `https://www.youtube.com/watch?v=${last}`,
+      };
+    }
+  } catch {
+    // ignore
+  }
+
+  return null;
+}
+
 
 /* =========================================================
    📖 ARTICLES DATA
 ========================================================= */
 
-const articleCategories = [
-  "All Articles",
-  "Surgery",
-  "Cosmetic",
-  "General",
-  "Hygiene",
+const articleCategories = ["All Articles", "Surgery", "Cosmetic", "General", "Hygiene"];
+
+const articles = [
+  { id: 1, title: 'Dental Health Basics', cat: 'General', content: 'Learn the fundamentals of dental health and daily care routine.' },
+  { id: 2, title: 'Implant Recovery Guide', cat: 'Surgery', content: 'Complete guide to recovering from dental implant surgery.' },
+  { id: 3, title: 'Whitening Safety Tips', cat: 'Cosmetic', content: 'Safe ways to whiten your teeth at home and in clinic.' },
+  { id: 4, title: 'Braces Care Instructions', cat: 'General', content: 'Everything you need to know about braces maintenance.' },
+  { id: 5, title: 'Root Canal Myths', cat: 'Surgery', content: 'Debunking common myths about root canal treatments.' },
+  { id: 6, title: 'Gum Disease Prevention', cat: 'Hygiene', content: 'Prevent gum disease with proper oral care techniques.' },
+  { id: 7, title: 'Oral Hygiene Routine', cat: 'Hygiene', content: 'Develop a healthy oral hygiene routine for better teeth.' },
+  { id: 8, title: 'Tooth Pain Causes', cat: 'General', content: 'Understanding the causes of tooth pain and treatment options.' },
+  { id: 9, title: 'Cosmetic Dentistry Options', cat: 'Cosmetic', content: 'Explore various cosmetic dentistry procedures available.' },
+  { id: 10, title: 'Teeth Sensitivity Solutions', cat: 'Hygiene', content: 'Effective ways to treat and prevent tooth sensitivity.' },
+  { id: 11, title: 'Orthodontics Explained', cat: 'General', content: 'Understanding braces, aligners, and orthodontic treatment.' },
+  { id: 12, title: 'Dental Implants Benefits', cat: 'Surgery', content: 'The advantages and benefits of choosing dental implants.' },
 ];
-
-const articleTopics = [
-  "Dental Health Basics",
-  "Implant Recovery Guide",
-  "Whitening Safety Tips",
-  "Braces Care Instructions",
-  "Root Canal Myths",
-  "Gum Disease Prevention",
-  "Oral Hygiene Routine",
-  "Tooth Pain Causes",
-];
-
-const articles = Array.from({ length: 24 }, (_, i) => {
-  const topic = articleTopics[i % articleTopics.length];
-  const cat =
-    articleCategories[
-    (i % (articleCategories.length - 1)) + 1
-    ];
-
-  return {
-    id: i + 1,
-    title: `${topic} Article ${i + 1}`,
-    cat,
-    content: `This article explains ${topic.toLowerCase()} in detail. It covers causes, treatment options, recovery steps, prevention methods and professional dental advice from specialists. Article number ${i + 1
-      } provides advanced patient education with clear explanations.`,
-  };
-});
 
 /* ========================================================= */
 
 function EducationPage() {
   const [search, setSearch] = useState("");
   const [videoCat, setVideoCat] = useState("All Videos");
-  const [articleCat, setArticleCat] =
-    useState("All Articles");
-  const [selectedArticle, setSelectedArticle] =
-    useState<any>(null);
+  const [articleCat, setArticleCat] = useState("All Articles");
+  const [selectedArticle, setSelectedArticle] = useState<any>(null);
 
   const videoSectionRef = useRef<HTMLDivElement>(null);
   const articleSectionRef = useRef<HTMLDivElement>(null);
 
   /* =========================================================
-     SCROLL FUNCTIONS
-  ========================================================= */
-
-  const scrollToVideos = () => {
-    videoSectionRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  };
-
-  const scrollToArticles = () => {
-    articleSectionRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  };
-
-  /* =========================================================
      FILTER VIDEOS
   ========================================================= */
 
+  // For now, render fallback videos. Once Supabase client env vars are fixed,
+  // we can replace this with real admin-panel videos.
   const filteredVideos = useMemo(() => {
-    return videos.filter((v) => {
-      const matchSearch = v.title
-        .toLowerCase()
-        .includes(search.toLowerCase());
-
-      const matchCat =
-        videoCat === "All Videos" ||
-        v.cat === videoCat;
-
+    return fallbackVideos.filter((v) => {
+      const matchSearch = v.title.toLowerCase().includes(search.toLowerCase());
+      const matchCat = videoCat === "All Videos" || v.cat === videoCat;
       return matchSearch && matchCat;
     });
   }, [search, videoCat]);
@@ -144,244 +141,208 @@ function EducationPage() {
 
   const filteredArticles = useMemo(() => {
     return articles.filter((a) => {
-      const matchSearch = a.title
-        .toLowerCase()
-        .includes(search.toLowerCase());
+      const matchSearch = a.title.toLowerCase().includes(search.toLowerCase());
 
-      const matchCat =
-        articleCat === "All Articles" ||
-        a.cat === articleCat;
+      const matchCat = articleCat === "All Articles" || a.cat === articleCat;
 
       return matchSearch && matchCat;
     });
   }, [search, articleCat]);
 
   return (
-    <div className="pt-28 pb-24 bg-[#f7f6f4] min-h-screen">
-      <section className="mx-auto max-w-7xl px-6 lg:px-10">
-
-        {/* =========================================================
-            HERO SECTION
-        ========================================================= */}
-
-        <Reveal>
-          <div className="text-center max-w-4xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <span className="bg-black text-white px-4 py-2 rounded-full text-sm">
-                Dental Education Center
-              </span>
-
-              <h1 className="mt-6 text-5xl md:text-7xl font-bold leading-tight">
-                Learn Through
-                <span className="block text-red-600">
-                  Videos & Articles
-                </span>
-              </h1>
-
-              <p className="mt-6 text-lg text-gray-600 leading-relaxed">
-                Explore professional dental education
-                resources including expert videos,
-                oral health articles, treatment guides,
-                and patient care knowledge.
-              </p>
-
-              {/* =========================================================
-                  TOP NAVIGATION BUTTONS
-              ========================================================= */}
-
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-
-                {/* VIDEO BUTTON */}
-
-                <button
-                  onClick={scrollToVideos}
-                  className="group bg-black text-white px-7 py-4 rounded-2xl flex items-center gap-3 hover:scale-105 transition-all duration-300 shadow-lg"
-                >
-                  <Play className="w-5 h-5" />
-
-                  <span className="font-medium">
-                    Videos Section
-                  </span>
-
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
-                </button>
-
-                {/* ARTICLE BUTTON */}
-
-                <button
-                  onClick={scrollToArticles}
-                  className="group bg-white border border-gray-300 px-7 py-4 rounded-2xl flex items-center gap-3 hover:bg-black hover:text-white transition-all duration-300 shadow-sm"
-                >
-                  <BookOpen className="w-5 h-5" />
-
-                  <span className="font-medium">
-                    Articles Section
-                  </span>
-
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        </Reveal>
-
-        {/* SEARCH BAR */}
-
-        <div className="mt-14 flex justify-center">
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search videos or articles..."
-            className="w-full max-w-2xl bg-white border border-gray-200 rounded-2xl px-6 py-4 outline-none focus:ring-2 focus:ring-black transition shadow-sm"
-          />
-        </div>
-        {/* =========================================================
-            🎥 VIDEOS SECTION
-        ========================================================= */}
-
-        <div
-          ref={videoSectionRef}
-          className="mt-24 scroll-mt-32"
-        >
-          <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
-            <h2 className="text-4xl font-bold flex items-center gap-3">
-              <Play className="w-8 h-8" />
-              Videos
-            </h2>
-
-            <span className="text-gray-500">
-              {filteredVideos.length} Videos
-            </span>
-          </div>
-
-          {/* VIDEO FILTERS */}
-
-          <div className="flex flex-wrap gap-3 mb-10">
-            {videoCategories.map((c) => (
-              <button
-                key={c}
-                onClick={() => setVideoCat(c)}
-                className={`px-5 py-2.5 rounded-full text-sm transition-all duration-300 border ${videoCat === c
-                    ? "bg-black text-white border-black"
-                    : "bg-white border-gray-300 hover:border-black"
-                  }`}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-
-          {/* VIDEO GRID */}
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {filteredVideos.map((v) => (
-              <motion.a
-                whileHover={{ y: -6 }}
-                transition={{ duration: 0.2 }}
-                key={v.id}
-                href={v.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group bg-black text-white rounded-3xl p-6 overflow-hidden relative"
-              >
-                <div className="absolute top-0 right-0 w-28 h-28 bg-white/10 rounded-full blur-3xl" />
-
-                <div className="relative z-10">
-                  <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center">
-                    <Play className="w-6 h-6" />
-                  </div>
-
-                  <h3 className="mt-6 font-semibold text-lg leading-snug">
-                    {v.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm text-gray-300">
-                    {v.cat}
-                  </p>
-
-                  <div className="mt-6 flex items-center gap-2 text-green-400 text-sm font-medium">
-                    Watch Video
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
-                  </div>
-                </div>
-              </motion.a>
-            ))}
-          </div>
-        </div>
-
-        {/* =========================================================
-            📖 ARTICLES SECTION
-        ========================================================= */}
-
-        <div
-          ref={articleSectionRef}
-          className="mt-28 scroll-mt-32"
-        >
-          <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
-            <h2 className="text-4xl font-bold flex items-center gap-3">
-              <BookOpen className="w-8 h-8" />
-              Articles
-            </h2>
-
-            <span className="text-gray-500">
-              {filteredArticles.length} Articles
-            </span>
-          </div>
-
-          {/* ARTICLE FILTERS */}
-
-          <div className="flex flex-wrap gap-3 mb-10">
-            {articleCategories.map((c) => (
-              <button
-                key={c}
-                onClick={() => setArticleCat(c)}
-                className={`px-5 py-2.5 rounded-full text-sm transition-all duration-300 border ${articleCat === c
-                    ? "bg-black text-white border-black"
-                    : "bg-white border-gray-300 hover:border-black"
-                  }`}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-
-          {/* ARTICLE GRID */}
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredArticles.map((a) => (
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
+      {/* =========================================================
+          HERO SECTION
+      ========================================================= */}
+      <section className="pt-32 pb-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto">
+          <Reveal>
+            <div className="text-center">
               <motion.div
-                whileHover={{ y: -5 }}
-                transition={{ duration: 0.2 }}
-                key={a.id}
-                className="bg-white border border-gray-200 rounded-3xl p-7 hover:shadow-xl transition-all duration-300"
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs bg-gray-100 px-3 py-1 rounded-full">
-                    {a.cat}
-                  </span>
+                <span className="bg-red-100 text-red-700 px-4 py-2 rounded-full text-sm font-semibold inline-block">
+                  Dental Education Center
+                </span>
 
-                  <BookOpen className="w-5 h-5 text-gray-400" />
-                </div>
+                <h1 className="mt-6 text-5xl md:text-6xl font-bold leading-tight">
+                  Learn Through
+                  <span className="block text-red-600">Videos & Articles</span>
+                </h1>
 
-                <h3 className="mt-5 text-xl font-semibold leading-snug">
-                  {a.title}
-                </h3>
-
-                <p className="mt-4 text-gray-600 line-clamp-4 leading-relaxed">
-                  {a.content}
+                <p className="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
+                  Explore professional dental education resources with expert videos and comprehensive articles.
                 </p>
 
-                <button
-                  onClick={() => setSelectedArticle(a)}
-                  className="mt-6 flex items-center gap-2 text-black font-medium hover:gap-3 transition-all"
+                {/* SEARCH BAR */}
+                <div className="mt-10 flex justify-center">
+                  <div className="w-full max-w-2xl relative">
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                    <input
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      placeholder="Search videos or articles..."
+                      className="w-full bg-white border border-gray-300 rounded-full pl-12 pr-6 py-4 outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition shadow-sm"
+                    />
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* =========================================================
+          🎥 VIDEOS SECTION
+      ========================================================= */}
+      <section className="py-24 px-6 lg:px-10 bg-white border-y border-gray-200">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="mb-12"
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-4xl font-bold text-gray-900">Educational Videos</h2>
+              <span className="text-3xl font-bold text-red-600">{filteredVideos.length}</span>
+            </div>
+
+            {/* VIDEO FILTERS */}
+            <div className="flex flex-wrap gap-3">
+              {videoCategories.map((c) => (
+                <motion.button
+                  key={c}
+                  whileHover={{ scale: 1.05 }}
+                  onClick={() => setVideoCat(c)}
+                  className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border ${
+                    videoCat === c
+                      ? "bg-red-600 text-white border-red-600 shadow-lg"
+                      : "bg-white border-gray-300 text-gray-700 hover:border-red-500"
+                  }`}
                 >
-                  Read Article
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                  {c}
+                </motion.button>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* VIDEO GRID - SIMPLE DESIGN */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-8">
+            {filteredVideos.map((v) => (
+              <motion.div
+                key={v.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -8 }}
+                className="group"
+              >
+                {/* Embedded Video Player */}
+                <div className="relative rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 aspect-video bg-black mb-4">
+                  <iframe
+                    src={v.youtubeEmbedUrl}
+                    title={v.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="w-full h-full"
+                  />
+                </div>
+
+                {/* Title Below */}
+                <div className="px-2">
+                  <a
+                    href={v.youtubeWatchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block group"
+                  >
+                    <h3 className="text-xl font-bold text-gray-900 group-hover:text-red-600 transition-colors line-clamp-2">
+                      {v.title}
+                    </h3>
+                  </a>
+                  <p className="text-sm text-gray-600 mt-2">{v.cat}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          📖 ARTICLES SECTION
+      ========================================================= */}
+      <section className="py-24 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="mb-12"
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-4xl font-bold text-gray-900">Educational Articles</h2>
+              <span className="text-3xl font-bold text-red-600">{filteredArticles.length}</span>
+            </div>
+
+            {/* ARTICLE FILTERS */}
+            <div className="flex flex-wrap gap-3">
+              {articleCategories.map((c) => (
+                <motion.button
+                  key={c}
+                  whileHover={{ scale: 1.05 }}
+                  onClick={() => setArticleCat(c)}
+                  className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border ${
+                    articleCat === c
+                      ? "bg-red-600 text-white border-red-600 shadow-lg"
+                      : "bg-white border-gray-300 text-gray-700 hover:border-red-500"
+                  }`}
+                >
+                  {c}
+                </motion.button>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* ARTICLE GRID - SQUARE IMAGES WITH TITLE AT BOTTOM */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredArticles.map((a, idx) => (
+              <motion.div
+                key={a.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: idx * 0.05 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -8 }}
+                className="group cursor-pointer"
+              >
+                {/* Square Image Container */}
+                <div className="relative overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 aspect-square bg-gradient-to-br from-red-400 to-red-600 group-hover:scale-105 transition-transform mb-4">
+                  <div className="w-full h-full flex items-center justify-center">
+                    {/* Article image placeholder with gradient overlay */}
+                    <div className="absolute inset-0 opacity-20 bg-white" />
+                    <BookOpen className="w-16 h-16 text-white relative z-10" />
+                  </div>
+                </div>
+
+                {/* Title Below - Positioned at bottom like in a gallery */}
+                <div
+                  onClick={() => setSelectedArticle(a)}
+                  className="flex flex-col"
+                >
+                  <span className="text-xs bg-red-100 text-red-700 px-3 py-1 rounded-full w-fit font-semibold mb-2">
+                    {a.cat}
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900 group-hover:text-red-600 transition-colors line-clamp-2">
+                    {a.title}
+                  </h3>
+                  <p className="text-sm text-gray-600 mt-2 line-clamp-2">{a.content}</p>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -391,7 +352,6 @@ function EducationPage() {
       {/* =========================================================
           ARTICLE MODAL
       ========================================================= */}
-
       <AnimatePresence>
         {selectedArticle && (
           <motion.div
@@ -399,32 +359,32 @@ function EducationPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            onClick={() => setSelectedArticle(null)}
           >
             <motion.div
-              className="bg-white w-full max-w-4xl max-h-[85vh] overflow-y-auto p-10 rounded-[2rem] relative"
+              className="bg-white w-full max-w-4xl max-h-[85vh] overflow-y-auto p-10 rounded-2xl relative"
               initial={{ scale: 0.92, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.92, opacity: 0 }}
               transition={{ duration: 0.25 }}
+              onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setSelectedArticle(null)}
-                className="absolute top-6 right-6 w-11 h-11 rounded-full bg-gray-100 flex items-center justify-center hover:bg-black hover:text-white transition"
+                className="absolute top-6 right-6 w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-red-600 hover:text-white transition"
               >
-                <X />
+                <X className="w-5 h-5" />
               </button>
 
-              <span className="bg-gray-100 px-4 py-2 rounded-full text-sm">
+              <span className="bg-red-100 text-red-700 px-4 py-2 rounded-full text-sm font-semibold inline-block">
                 {selectedArticle.cat}
               </span>
 
-              <h2 className="mt-6 text-4xl font-bold leading-tight">
+              <h2 className="mt-6 text-4xl font-bold leading-tight text-gray-900">
                 {selectedArticle.title}
               </h2>
 
-              <p className="mt-8 text-gray-700 leading-8 text-lg">
-                {selectedArticle.content}
-              </p>
+              <p className="mt-8 text-gray-700 leading-8 text-lg">{selectedArticle.content}</p>
             </motion.div>
           </motion.div>
         )}

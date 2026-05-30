@@ -34,12 +34,7 @@ export function Header() {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled
-          ? "bg-background/85 backdrop-blur-xl border-b border-border shadow-[0_8px_30px_-20px_rgba(0,0,0,0.15)]"
-          : "bg-transparent"
-        }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 bg-white border-b border-gray-200 shadow-sm transition-all duration-500">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
 
         {/* =====================================================
