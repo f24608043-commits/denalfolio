@@ -323,7 +323,7 @@ function ServicesPage() {
               transition={{ duration: 0.7, ease: "easeOut" }}
             >
               {/* Badge */}
-              <span className="inline-flex items-center gap-2 bg-black/95 text-white px-6 py-2 rounded-full text-[12px] uppercase tracking-[0.3em]">
+              <span className="inline-flex items-center gap-2 bg-black/95 text-red-500 px-6 py-2 rounded-full text-[12px] uppercase tracking-[0.3em]">
                 <Sparkles className="w-4 h-4" />
                 Our Services
               </span>
@@ -331,13 +331,13 @@ function ServicesPage() {
               {/* Heading */}
               <h1 className="mt-8 text-5xl md:text-7xl font-bold leading-[1.05] tracking-tight text-black">
                 Complete Dental
-                <span className="block not-italic font-normal text-neutral-500">
-                  &amp; Maxillofacial Care
-                </span>
+<span className="block not-italic font-normal text-red-500">
+                   &amp; Maxillofacial Care
+                 </span>
               </h1>
 
               {/* Description */}
-              <p className="mt-8 text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto">
+              <p className="mt-8 text-lg text-blue-600 leading-relaxed max-w-3xl mx-auto">
                 Advanced dental treatments, cosmetic enhancement, and specialist maxillofacial
                 surgery delivered with clinical precision and patient-focused care.
               </p>
@@ -351,10 +351,10 @@ function ServicesPage() {
                       <button
                         key={t}
                         onClick={() => setTab(t)}
-                        className={
-                          "flex-1 py-3 px-6 rounded-full text-[12px] font-semibold transition-all duration-300 " +
-                          (active ? "bg-black text-white" : "text-gray-600 hover:text-black")
-                        }
+className={
+  "flex-1 py-3 px-6 rounded-full text-[12px] font-semibold transition-all duration-300 " +
+  (active ? "bg-black text-white" : "text-blue-600 hover:text-black")
+}
                       >
                         {t === "dental" ? "DENTAL" : "MAXILLO"}
                       </button>
@@ -368,25 +368,25 @@ function ServicesPage() {
                 <div className="bg-white/80 backdrop-blur rounded-3xl p-6 border border-outline-variant/20 shadow-sm">
                   <HeartPulse className="w-7 h-7 mx-auto text-black" />
                   <h3 className="mt-4 text-3xl font-bold text-black">25+</h3>
-                  <p className="text-sm text-gray-600">Treatments</p>
+                  <p className="text-sm text-blue-600">Treatments</p>
                 </div>
 
                 <div className="bg-white/80 backdrop-blur rounded-3xl p-6 border border-outline-variant/20 shadow-sm">
                   <ShieldCheck className="w-7 h-7 mx-auto text-black" />
                   <h3 className="mt-4 text-3xl font-bold text-black">100%</h3>
-                  <p className="text-sm text-gray-600">Safety Focus</p>
+                  <p className="text-sm text-blue-600">Safety Focus</p>
                 </div>
 
                 <div className="bg-white/80 backdrop-blur rounded-3xl p-6 border border-outline-variant/20 shadow-sm">
                   <Sparkles className="w-7 h-7 mx-auto text-black" />
                   <h3 className="mt-4 text-3xl font-bold text-black">Modern</h3>
-                  <p className="text-sm text-gray-600">Technology</p>
+                  <p className="text-sm text-blue-600">Technology</p>
                 </div>
 
                 <div className="bg-white/80 backdrop-blur rounded-3xl p-6 border border-outline-variant/20 shadow-sm">
                   <HeartPulse className="w-7 h-7 mx-auto text-black" />
                   <h3 className="mt-4 text-3xl font-bold text-black">Expert</h3>
-                  <p className="text-sm text-gray-600">Specialists</p>
+                  <p className="text-sm text-blue-600">Specialists</p>
                 </div>
               </div>
             </motion.div>
@@ -403,9 +403,9 @@ function ServicesPage() {
               <button
                 key={t}
                 onClick={() => setTab(t)}
-                className={`relative px-8 py-3 rounded-full text-sm font-medium capitalize transition-all duration-300 ${
-                  tab === t ? "text-white" : "text-gray-600"
-                }`}
+className={`relative px-8 py-3 rounded-full text-sm font-medium capitalize transition-all duration-300 ${
+  tab === t ? "text-white" : "text-blue-600"
+}`}
               >
                 {tab === t && (
                   <motion.div
@@ -441,9 +441,9 @@ function ServicesPage() {
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] uppercase tracking-[0.3em] text-gray-400">
-                      {tab}
-                    </span>
+<span className="text-[11px] uppercase tracking-[0.3em] text-blue-500">
+                       {tab}
+                     </span>
 
                     <div className="w-11 h-11 rounded-full border border-gray-200 flex items-center justify-center group-hover:bg-black group-hover:text-white transition">
                       <Plus className="w-5 h-5" />
@@ -452,12 +452,12 @@ function ServicesPage() {
 
                   <h3 className="mt-7 text-2xl font-bold leading-snug text-black">{s.title}</h3>
 
-                  <p className="mt-4 text-gray-600 leading-relaxed">{s.short}</p>
+                  <p className="mt-4 text-blue-600 leading-relaxed">{s.short}</p>
 
                   <div className="mt-8 flex items-center justify-between text-sm">
-                    <span className="text-gray-400">View Details</span>
+                    <span className="text-blue-500">View Details</span>
 
-                    <span className="font-medium">→</span>
+                    <span className="font-medium text-blue-500">→</span>
                   </div>
                 </div>
               </motion.button>
@@ -506,9 +506,9 @@ function ServicesPage() {
                 <X className="w-5 h-5" />
               </button>
 
-              <span className="bg-gray-100 px-4 py-2 rounded-full text-xs uppercase tracking-[0.2em]">
-                {tab}
-              </span>
+<span className="bg-gray-100 px-4 py-2 rounded-full text-xs uppercase tracking-[0.2em] text-blue-600">
+                 {tab}
+               </span>
 
               <h2 className="mt-6 text-5xl font-bold leading-tight">{open.title}</h2>
 
