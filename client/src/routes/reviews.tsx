@@ -62,39 +62,40 @@ function ReviewsPage() {
               <span className="font-display text-lg text-black">4.9</span> average from 200+ verified reviews            </p>
           </div>
         </Reveal>
-      </section>
+     </section>
 
-      {/* Auto-sliding marquee */}
-      <section className="mt-20 overflow-hidden">
-        <Marquee items={reviews.slice(0, 8)} />
-        <div className="mt-6">
-          <Marquee items={reviews.slice(8, 16)} reverse />
-        </div>
-      </section>
+       {/* Form */}
+       <section className="mx-auto max-w-3xl px-6 lg:px-10 mt-28">
+         <Reveal>
+           <div className="rounded-[2rem] border border-border bg-card p-10 shadow-soft">
+             <span className="text-[11px] uppercase tracking-[0.3em] text-red-600">Share Your Experience</span>
+             <h2 className="mt-4 font-display text-3xl md:text-4xl text-black">
+               Write us a review
+             </h2>
+             <ReviewForm />
+           </div>
+         </Reveal>
+       </section>
 
-      {/* Grid */}
-      <section className="mx-auto max-w-7xl px-6 lg:px-10 mt-24 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {reviews.slice(0, 9).map((r, i) => (
-          <Reveal key={r.id} delay={i * 0.04}>
-            <ReviewCard r={r} />
-          </Reveal>
-        ))}
-      </section>
+       {/* Auto-sliding marquee */}
+       <section className="mt-20 overflow-hidden">
+         <Marquee items={reviews.slice(0, 8)} />
+         <div className="mt-6">
+           <Marquee items={reviews.slice(8, 16)} reverse />
+         </div>
+       </section>
 
-      {/* Form */}
-      <section className="mx-auto max-w-3xl px-6 lg:px-10 mt-28">
-        <Reveal>
-          <div className="rounded-[2rem] border border-border bg-card p-10 shadow-soft">
-            <span className="text-[11px] uppercase tracking-[0.3em] text-red-600">Share Your Experience</span>
-            <h2 className="mt-4 font-display text-3xl md:text-4xl text-black">              Write us a review
-            </h2>
-            <ReviewForm />
-          </div>
-        </Reveal>
-      </section>
-    </div>
-  );
-}
+       {/* Grid */}
+       <section className="mx-auto max-w-7xl px-6 lg:px-10 mt-24 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+         {reviews.slice(0, 9).map((r, i) => (
+           <Reveal key={r.id} delay={i * 0.04}>
+             <ReviewCard r={r} />
+           </Reveal>
+         ))}
+       </section>
+     </div>
+   );
+ }
 
 function ReviewCard({ r }: { r: (typeof reviews)[number] }) {
   return (

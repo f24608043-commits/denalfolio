@@ -296,7 +296,7 @@ function ServicesPage() {
   const list = tab === "dental" ? dental : maxillofacial;
 
   return (
-    <div className="pt-32 pb-28 bg-[#f7f6f4] min-h-screen overflow-hidden">
+    <div className="pt-32 pb-28 bg-grey-100 min-h-screen overflow-hidden">
       {/* =========================================================
           HERO SECTION (NMDC-style)
       ========================================================= */}
@@ -455,7 +455,7 @@ className={`relative px-8 py-3 rounded-full text-sm font-medium capitalize trans
                   <p className="mt-4 text-blue-600 leading-relaxed">{s.short}</p>
 
                   <div className="mt-8 flex items-center justify-between text-sm">
-                    <span className="text-blue-500">View Details</span>
+                    <span className="text-red-500">View Details</span>
 
                     <span className="font-medium text-blue-500">→</span>
                   </div>
