@@ -47,7 +47,7 @@ function ReviewsPage() {
       <section className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
           <span className="text-[11px] uppercase tracking-[0.3em] text-red-600">Patient Stories</span>
-          <h1 className="mt-4 font-display text-5xl md:text-6xl text-black max-w-3xl leading-tight">
+          <h1 className="mt-4 font-display text-5xl md:text-6xl green-bold max-w-3xl leading-tight">
             Voices from across Pakistan.
           </h1>
           <p className="mt-6 max-w-2xl text-black/70">            More than 5,000 patients have trusted NMDC with their care. A selection of
@@ -69,7 +69,7 @@ function ReviewsPage() {
          <Reveal>
            <div className="rounded-[2rem] border border-border bg-card p-10 shadow-soft">
              <span className="text-[11px] uppercase tracking-[0.3em] text-red-600">Share Your Experience</span>
-             <h2 className="mt-4 font-display text-3xl md:text-4xl text-black">
+             <h2 className="mt-4 font-display text-3xl md:text-4xl green-bold">
                Write us a review
              </h2>
              <ReviewForm />

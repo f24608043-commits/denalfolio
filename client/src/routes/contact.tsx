@@ -59,7 +59,7 @@ function ContactPage() {
             Contact
           </span>
 
-          <h1 className="mt-4 font-display text-5xl md:text-6xl text-black">
+          <h1 className="mt-4 font-display text-5xl md:text-6xl green-bold">
             Reserve a private consultation.
           </h1>
 

@@ -167,7 +167,7 @@ function EducationPage() {
                   Dental Education Center
                 </span>
 
-                <h1 className="mt-6 text-5xl md:text-6xl font-bold leading-tight">
+                <h1 className="mt-6 text-5xl md:text-6xl font-bold leading-tight green-bold">
                   Learn Through
                   <span className="block text-red-600">Videos & Articles</span>
                 </h1>
@@ -231,7 +231,7 @@ function EducationPage() {
           </motion.div>
 
           {/* VIDEO GRID - SIMPLE DESIGN */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-3 sm:gap-8">
             {filteredVideos.map((v) => (
               <motion.div
                 key={v.id}
@@ -310,7 +310,7 @@ function EducationPage() {
           </motion.div>
 
           {/* ARTICLE GRID - SQUARE IMAGES WITH TITLE AT BOTTOM */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
             {filteredArticles.map((a, idx) => (
               <motion.div
                 key={a.id}

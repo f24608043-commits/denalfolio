@@ -329,7 +329,7 @@ function ServicesPage() {
               </span>
 
               {/* Heading */}
-              <h1 className="mt-8 text-5xl md:text-7xl font-bold leading-[1.05] tracking-tight text-black">
+              <h1 className="mt-8 text-5xl md:text-7xl font-bold leading-[1.05] tracking-tight green-bold">
                 Complete Dental
 <span className="block not-italic font-normal text-red-500">
                    &amp; Maxillofacial Care

@@ -52,6 +52,7 @@
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-charcoal: var(--charcoal);
+  --color-green-emerald: var(--green-emerald);
   
   /* Additional colors */
   --color-red: var(--red);
@@ -117,6 +118,7 @@
   --blue: #1e3a8a;
   --black: #1a1a1a;
   --white: #ffffff;
+  --green-emerald: #1a7d4f;
   --grey-light: oklch(0.94 0.01 260);
   --grey-medium: oklch(0.7 0.01 260);
   --grey-dark: oklch(0.35 0.01 260);
@@ -150,6 +152,12 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Green bold typography */
+.green-bold {
+  color: var(--green-emerald);
+  font-weight: 700;
 }
 
 /* Glass morphism */
@@ -233,4 +241,66 @@ h1, h2, h3, h4, h5, h6 {
 /* Print styles */
 @media print {
   .no-print { display: none !important; }
+}
+
+/* Performance & Mobile Optimizations */
+
+/* Reduce motion for users with accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px 16px;
+  }
+}
+
+/* Faster transitions on mobile for better interactivity */
+@media (max-width: 768px) {
+  * {
+    --tw-transition-duration: 150ms !important;
+  }
+  
+  .transition-all {
+    transition-duration: 150ms !important;
+  }
+  
+  .transition-colors {
+    transition-duration: 150ms !important;
+  }
+}
+
+/* Image optimization */
+img {
+  content-visibility: auto;
+  contain: layout style paint;
+}
+
+/* Card hover performance optimization */
+.group {
+  will-change: transform;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Optimize button interactions */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* GPU acceleration for smooth animations */
+.motion-safe-animate {
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
 }

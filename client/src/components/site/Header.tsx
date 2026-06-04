@@ -67,15 +67,26 @@ export function Header() {
 
         <nav className="hidden lg:flex items-center gap-10">
           {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              activeOptions={{
-                exact: l.to === "/",
-              }}
-              className="link-underline text-sm tracking-wide text-charcoal/80 hover:text-charcoal transition-colors"            >
-              {l.label}
-            </Link>
+            l.label === "Book Appointment" ? (
+              <Link
+                key={l.to}
+                to={l.to}
+                className="rounded-full bg-gray-200 px-5 py-2.5 text-sm font-bold tracking-wide text-charcoal hover:bg-gray-300 transition-colors"
+              >
+                {l.label}
+              </Link>
+            ) : (
+              <Link
+                key={l.to}
+                to={l.to}
+                activeOptions={{
+                  exact: l.to === "/",
+                }}
+                className="link-underline text-sm tracking-wide text-charcoal/80 hover:text-charcoal transition-colors"
+              >
+                {l.label}
+              </Link>
+            )
           ))}
         </nav>
 
@@ -136,7 +147,7 @@ export function Header() {
               <Link
                 to="/bookappointment"
                 onClick={() => setOpen(false)}
-                className="mt-5 inline-flex items-center justify-center rounded-full bg-charcoal px-5 py-3 text-xs uppercase tracking-[0.2em] text-ivory transition-colors hover:bg-gold"              >
+                className="mt-5 inline-flex items-center justify-center rounded-full bg-gray-200 px-5 py-3 text-xs font-bold uppercase tracking-[0.2em] text-charcoal hover:bg-gray-300 transition-colors"              >
                 Book Appointment
               </Link>
             </div>

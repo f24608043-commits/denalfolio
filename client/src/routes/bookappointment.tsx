@@ -118,7 +118,7 @@ Please confirm this appointment at your earliest convenience.`;
             <span className="text-[11px] uppercase tracking-[0.3em] text-red-600">
               Book Appointment
             </span>
-            <h1 className="mt-4 font-display text-5xl md:text-6xl text-black leading-tight">
+            <h1 className="mt-4 font-display text-5xl md:text-6xl green-bold leading-tight">
               Schedule your consultation
             </h1>
             <p className="mt-6 text-black/70 leading-relaxed">
