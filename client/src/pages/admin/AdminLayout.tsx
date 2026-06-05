@@ -64,8 +64,49 @@ export default function AdminLayout({ children }: Props) {
         return null
     }
 
-    const adminEmail = user.email || 'admin'
+    const adminEmail = (user.email || 'admin').toLowerCase()
     const adminName = user.user_metadata?.name || 'Administrator'
+
+    // ✅ Restrict admin UI to a single admin account.
+    const ADMIN_EMAIL = (import.meta.env.VITE_ADMIN_EMAIL || 'brigaigernazeerclinic@gmail.com').toLowerCase()
+
+    if (adminEmail !== ADMIN_EMAIL) {
+        return (
+            <div style={{
+                minHeight: '100vh',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                background: '#f8fafc',
+                color: '#0f172a',
+                padding: '2rem',
+                textAlign: 'center',
+                fontFamily: 'sans-serif',
+            }}>
+                <div>
+                    <h1 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '0.75rem' }}>Access denied</h1>
+                    <p style={{ color: '#64748b', marginBottom: '1.25rem' }}>
+                        This area is restricted to the admin account.
+                    </p>
+                    <button
+                        onClick={() => handleLogout()}
+                        style={{
+                            padding: '0.7rem 1.2rem',
+                            background: '#2563eb',
+                            color: 'white',
+                            border: 'none',
+                            borderRadius: '10px',
+                            cursor: 'pointer',
+                            fontWeight: 700,
+                        }}
+                    >
+                        Sign out
+                    </button>
+                </div>
+            </div>
+        )
+    }
+
 
     const navItems = [
         { path: '/admin/dashboard', label: 'Dashboard', icon: '📊' },
